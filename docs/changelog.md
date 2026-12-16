@@ -15,6 +15,15 @@ rejoining the world was the only fix. She now picks up where she left off on the
 remembers the conversation you were having. The same fix covers her chunk unloading and loading
 again, for example when you leave her behind in one dimension and come back.
 
+### She keeps following you through a portal
+
+Even once she was listening again, a portal trip made her forget what she was doing. She would come
+through, then stand still, and since she remembered agreeing to follow you she would sometimes ignore
+being told to follow again. Following and bodyguard now carry on through portals, when her area
+unloads and reloads, and when you leave and rejoin the world. Other jobs, such as farming or
+gathering, don't restart in a new place on their own. She knows they stopped, and will say so if you
+ask.
+
 ---
 
 ## 0.4.3 — Minecraft 1.21.11, she can see animals and clear blocks

@@ -247,6 +247,64 @@ public class PlayerEngineController {
       this.userTaskChain.cancel(this);
    }
 
+   /**
+    * The user task that is really running, or null when there is nothing worth naming — no task, a
+    * finished one, or one of the stand-by tasks the chain falls back to between commands.
+    */
+   private Task runningUserTask() {
+      if (!this.userTaskChain.isActive() || this.userTaskChain.isRunningIdleTask()) {
+         return null;
+      }
+      Task task = this.userTaskChain.getCurrentTask();
+      if (task == null || task.isFinished()
+            || task instanceof com.player2.playerengine.tasks.LookAtOwnerTask
+            || task instanceof com.player2.playerengine.tasks.movement.IdleTask) {
+         return null;
+      }
+      return task;
+   }
+
+   /**
+    * A command that recreates the running task, if that task is an open-ended mode which still makes
+    * sense after the companion is re-created somewhere else; otherwise null.
+    *
+    * <p>⚠️ The brain does not survive the body. A portal trip or a chunk reload builds a new entity
+    * and with it a new controller, so whatever it was doing is gone — while the conversation
+    * history, which does carry over, still shows the model choosing it. The model then believes it is
+    * still following and answers "follow" with an empty command. Read off the task that is actually
+    * running rather than tracked from dispatched commands, so a goto or a stop that replaces it
+    * needs no bookkeeping to be reflected here.
+    *
+    * <p>Deliberately only follow and bodyguard. Location-bound work — farm, fish, a half-done get —
+    * restarted somewhere else, or silently after a reload, is more surprising than useful.
+    */
+   public String resumableCommand() {
+      Task task = this.runningUserTask();
+      if (task instanceof com.player2.playerengine.tasks.movement.FollowPlayerTask follow
+            && follow.getPlayerName() != null && !follow.getPlayerName().isBlank()) {
+         return "follow " + follow.getPlayerName();
+      }
+      if (task instanceof com.player2.playerengine.tasks.entity.BodyguardTask) {
+         return "bodyguard";
+      }
+      return null;
+   }
+
+   /** What the running task is, for telling the model it was interrupted; null when nothing was. */
+   public String runningTaskLabel() {
+      Task task = this.runningUserTask();
+      return task == null ? null : task.toString();
+   }
+
+   /**
+    * Run {@code command} as though the model had chosen it, so it is reported back to the model
+    * when it finishes exactly like any other command.
+    */
+   public void resumeAgentCommand(String command) {
+      com.player2.playerengine.player2api.AgentSideEffects.onCommandListGenerated(this, command,
+            ConversationManager.getOrCreateEventQueueData(this)::onCommandFinish);
+   }
+
    public CommandExecutor getCommandExecutor() {
       return this.commandExecutor;
    }

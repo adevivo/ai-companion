@@ -358,6 +358,8 @@ public class CompanionEntity extends LivingEntity
         tag.read("Owner", UUIDUtil.CODEC).ifPresent(owner -> this.ownerUuid = owner);
         this.rosterName = tag.getStringOr("RosterName", "");
         this.metOwner = tag.getBooleanOr("MetOwner", false);
+        this.pendingResume = tag.getString("ResumeCommand").filter(s -> !s.isBlank()).orElse(null);
+        this.pendingInterrupted = tag.getString("InterruptedTask").filter(s -> !s.isBlank()).orElse(null);
         // Identity from the entity itself, not from whatever config happens to be loaded. A
         // companion saved before identities were persisted has no Identity tag, so it falls back to
         // the old name lookup — which is exactly what it did before, and the only case where the
@@ -410,7 +412,31 @@ public class CompanionEntity extends LivingEntity
                 || (ctrl != null && ctrl.getAIPersistantData() != null
                         && ctrl.getAIPersistantData().hasMetOwner());
         tag.putBoolean("MetOwner", met);
+        // What it was doing, for the brain that replaces this one. Read off the live brain when there
+        // is one; otherwise carry forward whatever was loaded and not yet acted on, so an autosave
+        // while the owner is away does not quietly drop it. See consumeResumeState().
+        String resume = ctrl != null ? ctrl.resumableCommand() : this.pendingResume;
+        String interrupted = ctrl != null ? ctrl.runningTaskLabel() : this.pendingInterrupted;
+        if (resume != null) {
+            tag.putString("ResumeCommand", resume);
+        } else if (interrupted != null) {
+            tag.putString("InterruptedTask", interrupted);
+        }
     }
+
+    /**
+     * Command to pick back up once a brain is attached, loaded from {@code ResumeCommand}.
+     *
+     * <p>⚠️ <b>This is what carries a task through a portal.</b> Changing dimension does not move a
+     * companion: vanilla builds a new entity and {@code restoreFrom} copies the old one across by
+     * saving and loading it (verified against the 1.21.11 jar), so anything written by
+     * {@link #addAdditionalSaveData} arrives here — and the controller, being runtime-only, does not.
+     * The same path covers a chunk reload and a parked companion coming back when its owner rejoins.
+     */
+    private String pendingResume;
+
+    /** What was running and could not be resumed, loaded from {@code InterruptedTask}. */
+    private String pendingInterrupted;
 
     /** Consecutive AI updates that ended in an exception. Reset by any tick that completes. */
     /** Last tick's position, for charging movement exhaustion. Null until the first tick. */
@@ -944,8 +970,49 @@ public class CompanionEntity extends LivingEntity
                     entry != null ? entry : CompanionConfig.defaultEntry()), owner);
             AiCompanion.LOGGER.info("[{}] re-attached brain to restored companion {} (owner {})",
                     AiCompanion.MOD_ID, displayName(), owner.getName().getString());
+            consumeResumeState();
         } else if (this.controller.getOwner() != owner) {
             this.controller.setOwner(owner);
+        }
+    }
+
+    /**
+     * Act on what the previous brain was doing, now that a new one is attached: pick a follow or a
+     * bodyguard back up, and either way tell the model what happened.
+     *
+     * <p>The note matters as much as the resume. The conversation history survives a re-creation and
+     * the task does not, so without it the model reads its own "Right behind you!" from a moment ago,
+     * concludes it is still following, and answers the next "follow" with an empty command. Info
+     * rather than a notice: nothing failed, and it should not trigger a turn of its own.
+     *
+     * <p>Consumed once — a later save writes the new brain's state, not this.
+     */
+    private void consumeResumeState() {
+        String resume = this.pendingResume;
+        String interrupted = this.pendingInterrupted;
+        this.pendingResume = null;
+        this.pendingInterrupted = null;
+        if (this.controller == null) {
+            return;
+        }
+        try {
+            if (resume != null) {
+                this.controller.resumeAgentCommand(resume);
+                this.controller.logAgentInfo("You were moved or reloaded (a portal, or your area unloading)."
+                        + " You have picked `" + resume + "` back up and are still doing it.");
+                AiCompanion.LOGGER.info("[{}] {} resumed `{}` after being re-created",
+                        AiCompanion.MOD_ID, displayName(), resume);
+            } else if (interrupted != null) {
+                this.controller.logAgentInfo("You were moved or reloaded (a portal, or your area unloading)"
+                        + " and your previous task, " + interrupted + ", stopped. It is NOT running now;"
+                        + " start it again only if your owner still wants it.");
+                AiCompanion.LOGGER.info("[{}] {} was re-created mid-task; {} was not resumed",
+                        AiCompanion.MOD_ID, displayName(), interrupted);
+            }
+        } catch (Throwable failure) {
+            // Resuming is a convenience. A failure here must not become a failed AI tick.
+            AiCompanion.LOGGER.warn("[{}] could not resume {} for {}: {}", AiCompanion.MOD_ID,
+                    resume != null ? resume : interrupted, displayName(), failure.toString());
         }
     }
 

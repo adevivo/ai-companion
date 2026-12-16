@@ -22,6 +22,11 @@ public class FollowPlayerTask extends Task implements ITaskOpenEnded {
       this(playerName, 2.0);
    }
 
+   /** Who is being followed — what a re-created companion needs to pick the follow back up. */
+   public String getPlayerName() {
+      return this.playerName;
+   }
+
    /**
     * When the task started, so a player who is never found becomes a report rather than silence.
     *
