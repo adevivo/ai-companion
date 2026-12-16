@@ -5,6 +5,18 @@ CurseForge changelog field at upload — it renders Markdown there.
 
 ---
 
+## 0.4.4 — Minecraft 1.21.11, companions work in the Nether
+
+### She keeps listening after a portal
+
+After going through a portal with you, a companion stopped responding. She only answered while you
+stood in the dimension she had left, and even then she didn't act on anything you asked. Leaving and
+rejoining the world was the only fix. She now picks up where she left off on the other side, and
+remembers the conversation you were having. The same fix covers her chunk unloading and loading
+again, for example when you leave her behind in one dimension and come back.
+
+---
+
 ## 0.4.3 — Minecraft 1.21.11, she can see animals and clear blocks
 
 ### She sees animals, villagers and more hostiles

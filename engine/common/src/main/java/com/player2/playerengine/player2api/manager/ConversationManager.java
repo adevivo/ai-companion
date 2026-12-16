@@ -108,13 +108,57 @@ public class ConversationManager {
     }
 
     // ## Utils
+    /**
+     * The conversation state for {@code mod}'s companion, created on first use.
+     *
+     * <p>⚠️ <b>Keyed on entity UUID, and the UUID outlives the entity object.</b> When a companion
+     * changes dimension, vanilla does not move it: it builds a new entity in the destination level
+     * ({@code restoreFrom}) with the <em>same</em> UUID and removes the old one. The new body gets a
+     * new controller, whose constructor lands here — and a plain {@code computeIfAbsent} handed it
+     * the old entry, still bound to the old controller, the removed entity and the level it left.
+     * Chat was then routed by distance to where the companion <em>used</em> to be: it answered only
+     * when its owner stood in the old dimension, every command went to a body that no longer
+     * ticked, and only a rejoin (which clears this map) fixed it. Reported after a Nether trip.
+     *
+     * <p>So an entry bound to a different, removed companion is stale and is replaced. Its history
+     * is flushed first, which is in time: the new controller loads history only once its owner is
+     * set ({@code bindHistoryToOwner}), after this returns.
+     *
+     * <p>The reverse case — the <em>old</em> controller asking after it has been replaced, from a
+     * late command result or LLM reply — gets a detached entry instead. Returning the live entry
+     * would inject a dead body's results into the new conversation; storing it would evict the
+     * live one and recreate the bug.
+     */
     public static AgentConversationData getOrCreateEventQueueData(PlayerEngineController mod) {
-        return queueData.computeIfAbsent(mod.getPlayer().getUUID(), k -> {
+        UUID key = mod.getPlayer().getUUID();
+        AgentConversationData existing = queueData.get(key);
+        if (existing != null && existing.getMod() != mod) {
+            boolean callerRemoved = mod.getPlayer().isRemoved();
+            boolean existingRemoved = existing.getEntity() == null || existing.getEntity().isRemoved();
+            if (callerRemoved) {
+                return new AgentConversationData(mod); // a dead body's late call; never stored
+            }
+            if (existingRemoved) {
+                LOGGER.info("EventQueueManager/getOrCreateEventQueueData: companion {} was re-created "
+                        + "(dimension change or chunk reload) — replacing conversation data bound to its old body in {}",
+                        key, describeLevel(existing));
+                forget(key); // flushes the old history so the new brain reads it back
+            }
+        }
+        return queueData.computeIfAbsent(key, k -> {
             LOGGER.info(
                     "EventQueueManager/getOrCreateEventQueueData: creating new queue data for entId={}",
                     mod.getPlayer().getStringUUID());
             return new AgentConversationData(mod);
         });
+    }
+
+    private static String describeLevel(AgentConversationData data) {
+        try {
+            return data.getEntity().level().dimension().identifier().toString();
+        } catch (Throwable e) {
+            return "an unknown level";
+        }
     }
 
     /**
