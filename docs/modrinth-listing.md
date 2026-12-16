@@ -96,8 +96,8 @@ Do **not** add PlayerEngine as a dependency. The modified fork is bundled inside
 The first Modrinth release, and the current release for **Minecraft 1.21.11**. Playing 1.20.1? Use 0.2.9.
 
 ## 0.4.4
-- **She keeps listening after a portal.** A companion that went through a portal stopped responding until you rejoined the world. She now carries on in the new dimension and remembers the conversation.
-- **Following and bodyguard carry on** through portals, when her area unloads and reloads, and when you rejoin. Other jobs stop, and she knows they stopped. Walk through portals slowly so she can catch up.
+- **Your companion keeps listening after a portal.** A companion that went through a portal stopped responding until you rejoined the world. It now carries on in the new dimension and remembers the conversation.
+- **Following and bodyguard carry on** through portals, when the companion's area unloads and reloads, and when you rejoin. Other jobs stop, and your companion knows they stopped. Walk through portals slowly so it can catch up.
 
 ## 0.4.3
 - **She sees animals and villagers**, plus slimes, ghasts, phantoms, shulkers and hoglins, which she used to miss.
@@ -122,7 +122,7 @@ The first Modrinth release, and the current release for **Minecraft 1.21.11**. P
 
 ## Known issues
 - A companion unloaded or moved mid-job forgets the job (following and bodyguard excepted). Just ask again.
-- If you go through a portal without her, she can't hear you from the other side. Go back for her.
+- If you go through a portal without your companion, it can't hear you from the other side. Go back for it.
 - Free hosted models struggle with large builds.
 - Land-claim mods can't see companions (they aren't players), so on a protected server one could break blocks inside a claim.
 ```

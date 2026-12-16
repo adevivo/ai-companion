@@ -7,31 +7,31 @@ CurseForge changelog field at upload — it renders Markdown there.
 
 ## 0.4.4 — Minecraft 1.21.11, companions work in the Nether
 
-### She keeps listening after a portal
+### Your companion keeps listening after a portal
 
-After going through a portal with you, a companion stopped responding. She only answered while you
-stood in the dimension she had left, and even then she didn't act on anything you asked. Leaving and
-rejoining the world was the only fix. She now picks up where she left off on the other side, and
-remembers the conversation you were having. The same fix covers her chunk unloading and loading
-again, for example when you leave her behind in one dimension and come back.
+After going through a portal with you, a companion stopped responding. It only answered while you
+stood in the dimension it had left, and even then it didn't act on anything you asked. Leaving and
+rejoining the world was the only fix. Your companion now picks up where it left off on the other
+side, and remembers the conversation you were having. The same fix covers a companion's area
+unloading and loading again, for example when you leave it behind in one dimension and come back.
 
-### She keeps following you through a portal
+### Your companion keeps following you through a portal
 
-A portal trip also made her forget what she was doing. Following and bodyguard now carry on through
-portals, when her area unloads and reloads, and when you leave and rejoin the world. Other jobs, such
-as farming or gathering, don't restart in a new place on their own. She knows they stopped, and will
-say so if you ask, rather than claiming she's still on it.
+A portal trip also made companions forget what they were doing. Following and bodyguard now carry on
+through portals, when the companion's area unloads and reloads, and when you leave and rejoin the
+world. Other jobs, such as farming or gathering, don't restart in a new place on their own. Your
+companion knows they stopped, and will say so if you ask, rather than claiming it's still on the job.
 
-Walk through portals slowly and give her a moment to catch up. She follows, but she has to reach the
-portal herself.
+Walk through portals slowly and give your companion a moment to catch up. It follows, but it has to
+reach the portal itself.
 
 ### Known issues
 
-- If you go through a portal without her, she can't hear you from the other side, and nothing tells
-  you why. Go back for her.
-- If she's in an unloaded area, for example left behind in another dimension, `/companion spawn` can
-  create a second companion with the same name. Use `/companion despawn` on the extra one, after
-  taking back anything it carries.
+- If you go through a portal without your companion, it can't hear you from the other side, and
+  nothing tells you why. Go back for it.
+- If a companion is in an unloaded area, for example left behind in another dimension,
+  `/companion spawn` can create a second companion with the same name. Use `/companion despawn` on
+  the extra one, after taking back anything it carries.
 
 ---
 

@@ -4,13 +4,13 @@ A fix release for companions and portals. Playing 1.20.1? Version 0.2.9 is still
 
 ## Fixes
 
-- **She keeps listening after a portal.** After following you into the Nether (or back), a companion stopped responding. She only answered while you stood in the dimension she had left, and even then she didn't do anything you asked. Leaving and rejoining the world was the only way out. She now picks up on the other side and remembers what you were talking about.
-- **She keeps following you through a portal.** She used to come through and then just stand there, and because she remembered agreeing to follow you, she could ignore being told to follow again. Following and bodyguard now carry on through portals, when her area unloads and reloads, and when you leave and rejoin the world.
-- **She knows when a job was interrupted.** Other work, such as farming or gathering, doesn't restart on its own in a new place. She knows it stopped, and says so if you ask, rather than claiming she's still on it.
+- **Your companion keeps listening after a portal.** After following you into the Nether (or back), a companion stopped responding. It only answered while you stood in the dimension it had left, and even then it didn't do anything you asked. Leaving and rejoining the world was the only way out. Your companion now picks up on the other side and remembers what you were talking about.
+- **Your companion keeps following you through a portal.** Companions used to come through and then just stand there. Because they remembered agreeing to follow you, they could ignore being told to follow again. Following and bodyguard now carry on through portals, when the companion's area unloads and reloads, and when you leave and rejoin the world.
+- **Your companion knows when a job was interrupted.** Other work, such as farming or gathering, doesn't restart on its own in a new place. Your companion knows it stopped, and says so if you ask, rather than claiming it's still on the job.
 
 ## Tips
 
-- **Going through a portal together:** walk through slowly, and give her a moment to catch up before moving on. She follows, but she needs to reach the portal herself.
+- **Going through a portal together:** walk through slowly, and give your companion a moment to catch up before moving on. It follows, but it needs to reach the portal itself.
 
 ## Requirements
 
@@ -20,10 +20,10 @@ You still need a model to think with: a local server (llama.cpp, Ollama, LM Stud
 
 ## Known issues
 
-- If you go through a portal and she doesn't, she can't hear you from the other side, and nothing tells you why. Go back for her.
+- If you go through a portal without your companion, it can't hear you from the other side, and nothing tells you why. Go back for it.
 - If a companion is unloaded or moved mid-job, the job stops (following and bodyguard are the exceptions). Just ask again.
 - If a companion is in an unloaded area, for example left behind in another dimension, `/companion spawn` can create a second one with the same name. Use `/companion despawn` on the extra one, after taking back anything it carries.
 - Free hosted models struggle with large builds. Small ones are fine.
-- Stopping a build doesn't cancel the plan her model is already writing.
-- Goats, axolotls, frogs, camels, armadillos and sniffers won't follow her food yet. Cows, sheep, pigs, chickens, rabbits and horses will.
+- Stopping a build doesn't cancel the plan the model is already writing.
+- Goats, axolotls, frogs, camels, armadillos and sniffers won't follow a companion's food yet. Cows, sheep, pigs, chickens, rabbits and horses will.
 - Land-claim mods can't see companions (they aren't players), so on a protected server a companion could break blocks inside a claim.
