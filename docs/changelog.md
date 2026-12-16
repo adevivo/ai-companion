@@ -17,12 +17,21 @@ again, for example when you leave her behind in one dimension and come back.
 
 ### She keeps following you through a portal
 
-Even once she was listening again, a portal trip made her forget what she was doing. She would come
-through, then stand still, and since she remembered agreeing to follow you she would sometimes ignore
-being told to follow again. Following and bodyguard now carry on through portals, when her area
-unloads and reloads, and when you leave and rejoin the world. Other jobs, such as farming or
-gathering, don't restart in a new place on their own. She knows they stopped, and will say so if you
-ask.
+A portal trip also made her forget what she was doing. Following and bodyguard now carry on through
+portals, when her area unloads and reloads, and when you leave and rejoin the world. Other jobs, such
+as farming or gathering, don't restart in a new place on their own. She knows they stopped, and will
+say so if you ask, rather than claiming she's still on it.
+
+Walk through portals slowly and give her a moment to catch up. She follows, but she has to reach the
+portal herself.
+
+### Known issues
+
+- If you go through a portal without her, she can't hear you from the other side, and nothing tells
+  you why. Go back for her.
+- If she's in an unloaded area, for example left behind in another dimension, `/companion spawn` can
+  create a second companion with the same name. Use `/companion despawn` on the extra one, after
+  taking back anything it carries.
 
 ---
 

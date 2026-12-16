@@ -2,7 +2,7 @@
 
 > Paste-ready copy for the Modrinth project, field by field, in the order Modrinth asks for it.
 > Written 2026-10-05 from `curseforge-description.md`. The long description at the bottom is that
-> file's body with the version table moved to 0.4.3; keep the two in step when either changes.
+> file's body with the version table moved to 0.4.4; keep the two in step when either changes.
 > Modrinth's form changes now and then, so a field here may sit under a different heading.
 
 ---
@@ -68,13 +68,13 @@ mark the best one **Featured**: it becomes the card image in search.
 
 ---
 
-## Version 1: 0.4.3 for 1.21.11
+## Version 1: 0.4.4 for 1.21.11
 
 | Field | Value |
 |---|---|
-| File | `aicompanion/build/libs/aicompanion-0.4.3+mc1.21.11.jar` |
-| Version number | `0.4.3+mc1.21.11` |
-| Version title | `0.4.3 for Minecraft 1.21.11` |
+| File | `aicompanion/build/libs/aicompanion-0.4.4+mc1.21.11.jar` |
+| Version number | `0.4.4+mc1.21.11` |
+| Version title | `0.4.4 for Minecraft 1.21.11` |
 | Release channel | Release |
 | Loaders | Fabric |
 | Game versions | 1.21.11 |
@@ -94,6 +94,10 @@ Do **not** add PlayerEngine as a dependency. The modified fork is bundled inside
 
 ```markdown
 The first Modrinth release, and the current release for **Minecraft 1.21.11**. Playing 1.20.1? Use 0.2.9.
+
+## 0.4.4
+- **She keeps listening after a portal.** A companion that went through a portal stopped responding until you rejoined the world. She now carries on in the new dimension and remembers the conversation.
+- **Following and bodyguard carry on** through portals, when her area unloads and reloads, and when you rejoin. Other jobs stop, and she knows they stopped. Walk through portals slowly so she can catch up.
 
 ## 0.4.3
 - **She sees animals and villagers**, plus slimes, ghasts, phantoms, shulkers and hoglins, which she used to miss.
@@ -117,7 +121,8 @@ The first Modrinth release, and the current release for **Minecraft 1.21.11**. P
 - Fixes: chest item duplication, companions frozen after reconnecting to a dedicated server, conversation lost on logout, getting stuck in powder snow, and more.
 
 ## Known issues
-- A companion unloaded mid-task forgets the task. Just ask again.
+- A companion unloaded or moved mid-job forgets the job (following and bodyguard excepted). Just ask again.
+- If you go through a portal without her, she can't hear you from the other side. Go back for her.
 - Free hosted models struggle with large builds.
 - Land-claim mods can't see companions (they aren't players), so on a protected server one could break blocks inside a claim.
 ```
@@ -143,7 +148,7 @@ If it's nested, set it to **Embedded**. If not, set it to **Required**.
 **Changelog:**
 
 ```markdown
-The release for **Minecraft 1.20.1**: singleplayer and trusted LAN. For memory, multiplayer for everyone, bodyguard and chests, see 0.4.3 for 1.21.11.
+The release for **Minecraft 1.20.1**: singleplayer and trusted LAN. For memory, multiplayer for everyone, bodyguard and chests, see 0.4.4 for 1.21.11.
 ```
 
 ---
@@ -158,7 +163,7 @@ The model decides *what* to do and *what to say*. Walking, mining, crafting and 
 
 | Minecraft | Mod version | Notes |
 |---|---|---|
-| **1.21.11** | **0.4.3** | Current. Memory, multiplayer for everyone, bodyguard, chests, animals. |
+| **1.21.11** | **0.4.4** | Current. Memory, multiplayer for everyone, bodyguard, chests, animals. |
 | 1.20.1 | 0.2.9 | Older line. Singleplayer and trusted LAN. |
 
 ## What she can do

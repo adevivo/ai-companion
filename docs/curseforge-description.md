@@ -3,7 +3,7 @@
 > Paste-ready copy for the CurseForge project page. The **Summary** goes in the short "Summary"
 > field; everything below the second divider is the long description (CurseForge accepts Markdown).
 > Rewritten for 0.4.0 on 2026-09-26 to cover both lines: 0.4.0 for Minecraft 1.21.11 and 0.2.9 for
-> 1.20.1. Release notes for the file itself are in `release-notes-0.4.3.md`.
+> 1.20.1. Release notes for the file itself are in `release-notes-0.4.4.md`.
 
 ---
 
@@ -26,7 +26,7 @@ The model decides *what* to do and *what to say*. Walking, mining, crafting and 
 
 | Minecraft | Mod version | Notes |
 |---|---|---|
-| **1.21.11** | **0.4.3** | Current. Memory, multiplayer for everyone, bodyguard, chests, animals. |
+| **1.21.11** | **0.4.4** | Current. Memory, multiplayer for everyone, bodyguard, chests, animals. |
 | 1.20.1 | 0.2.9 | Older line. Singleplayer and trusted LAN. |
 
 ## What she can do
